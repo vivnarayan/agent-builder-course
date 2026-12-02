@@ -26,7 +26,7 @@ The living record for this repo. Read it first when picking the work back up.
 
 ## Next steps
 
-1. M0 is written, with `starter/` and `checks/src/course_checks/m00`. Tag `m00` once Vivek has reviewed it.
+1. M0 is live and tagged `m00` (2026-12-02), with `starter/` and `checks/src/course_checks/m00`. Not yet run against a live service or Langfuse: the first real `make check m=0` is the test of the trace lookup.
 2. Write M1 to M3 the same way: page, starter changes if any, and `checks/.../mNN`.
 3. Rework the modules that still assume Fly.io when their turn comes: M5 (remote MCP server), M6 (Postgres in production), M12 (Postgres, canary, rollback), M14 (serving the fine-tuned model). The index exit bar line "Deployed behind auth" needs the same pass.
 4. Stay one or two modules ahead of the learner after that.
