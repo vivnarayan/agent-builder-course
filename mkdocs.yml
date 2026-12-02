@@ -1,6 +1,9 @@
 site_name: Agent builder course
 site_description: Build, evaluate, and operate an airline customer-service agent in 18 weeks.
 use_directory_urls: false
+site_url: https://vivnarayan.github.io/agent-builder-course/
+repo_url: https://github.com/vivnarayan/agent-builder-course
+repo_name: vivnarayan/agent-builder-course
 
 theme:
   name: material

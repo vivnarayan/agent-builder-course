@@ -8,7 +8,7 @@ The living record for this repo. Read it first when picking the work back up.
 - Sources were verified live on 2026-12-01 and 2026-12-02 by four research passes.
 - `make docs-build` passes in strict mode. The site builds into `site/` and opens from `site/index.html`.
 - Licenses are in: MIT for code, CC BY 4.0 for course text.
-- Nothing is on GitHub yet.
+- Public at https://github.com/vivnarayan/agent-builder-course. The site deploys to https://vivnarayan.github.io/agent-builder-course/ on every push to `main`.
 
 ## Decisions
 
@@ -19,14 +19,12 @@ The living record for this repo. Read it first when picking the work back up.
 - Site: MkDocs Material, published to GitHub Pages once the repo exists.
 - GitHub: public repo `agent-builder-course` under the `vivnarayan` account.
 - Default mode: no solution code in the repo. The learner builds, Claude reviews PRs.
+- Commit author: `vivnarayan` with the GitHub noreply address, set in this repo's local git config.
 
 ## Next steps
 
-1. Settle the commit author for the public repo. The local git identity is `ai-rivendell` with its Gmail address, which would show in public commit history. The alternative is the GitHub noreply address for `vivnarayan`.
-2. Create the repo with `gh repo create vivnarayan/agent-builder-course --public` (switch with `gh auth switch -u vivnarayan` first) and push `main`.
-3. Add a GitHub Actions workflow that builds the site and deploys it to GitHub Pages.
-4. Write M0 to M3 in full: step-by-step instructions, the accounts checklist, `make setup`, starter code, and `make check m=N` tests for each module.
-5. Stay one or two modules ahead of the learner after that.
+1. Write M0 to M3 in full: step-by-step instructions, the accounts checklist, `make setup`, starter code, and `make check m=N` tests for each module.
+2. Stay one or two modules ahead of the learner after that.
 
 ## Open questions
 
