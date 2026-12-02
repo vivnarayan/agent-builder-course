@@ -10,3 +10,7 @@ make docs-build   # build into site/, then open site/index.html
 ```
 
 Status: outline. Module content, starter code, and checks land module by module, starting with M0 to M3.
+
+## License
+
+Code is MIT (`LICENSE`). Course text in `docs/` is CC BY 4.0 (`LICENSE-docs`).
