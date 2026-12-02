@@ -1,0 +1,19 @@
+[project]
+name = "airline-agent"
+version = "0.1.0"
+description = "An airline customer-service agent, built module by module in the agent builder course."
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "tau2",
+    "course-checks",
+    "pytest>=8",
+    "ruff>=0.8",
+    "pre-commit>=4",
+]
+
+[tool.uv.sources]
+tau2 = { path = "vendor/tau2-bench", editable = true }
+course-checks = { git = "https://github.com/vivnarayan/agent-builder-course", subdirectory = "checks", tag = "m00" }

@@ -9,7 +9,7 @@ The agent does the work of an airline's customer-service desk. It looks up reser
 
 ## How the course works
 
-- **One agent, live from week 1.** M0 deploys a bare agent to Fly.io with tracing. Every later module changes that same agent and ships through the same pipeline.
+- **One agent, live from week 1.** M0 puts a bare agent behind a password on your Mac with tracing. Every later module changes that same agent and ships through the same pipeline.
 - **Each module starts where the last one ended.** You tag the end of each module (`m03-done`), the next module starts from that tag, and every earlier test keeps running, so the test suite only grows.
 - **Each module ends with a check.** `make check m=4` runs the module's tests. The module is done when the check passes.
 - **Concepts come with the step that needs them.** Each module explains its ideas inline and lists one core source under an hour, plus optional sources for depth.
@@ -22,10 +22,10 @@ The agent does the work of an airline's customer-service desk. It looks up reser
 | Item | Covered by | Notes |
 |---|---|---|
 | Coding agent | Your Claude Max plan | Claude Code does the pair programming. |
-| The agent's model calls | Anthropic API, billed per token | Separate from Max. M0 measures the cost of one benchmark run, and you set a monthly cap in the Anthropic Console from that number. |
-| Local development runs | Ollama on your Mac, no charge | A local open-weights model handles fast iteration. Hosted models run the checks. |
-| Hosting | Fly.io | The agent and its MCP server run as two small Fly apps. Managed Postgres starts at $4 a month from M6. |
-| Tracing | Langfuse Cloud | M0 sets it up. |
+| The agent's model calls | The $100 a month of API credits that come with Max | Credits expire monthly, and requests stop when they run out, so nothing is billed on top. M0 measures the cost of one benchmark task and how many full runs the credits buy. |
+| The simulated customer and the τ-bench judge | The same API credits | Claude Haiku 5.5 plays the customer in every benchmark run. Scores compare across your modules and not with the public leaderboard. |
+| Hosting | Your Mac, no charge | uvicorn serves the agent locally. Tailscale Funnel gives it a fixed public URL on the free Personal plan when you want one. |
+| Tracing | Langfuse Cloud Hobby plan, no charge | 50,000 units a month and 30 days of history. M0 sets it up. |
 | Fine-tuning (M14) | MLX on your Mac, no charge | A 16 GB M3 fits LoRA training on small models. |
 
 ## Why this capstone
@@ -39,7 +39,7 @@ The agent does the work of an airline's customer-service desk. It looks up reser
 ## Before you start
 
 - Python reading fluency and some hours with a coding agent.
-- Accounts, listed in the M0 checklist: GitHub, Anthropic Console with an API key and a spend limit, Fly.io, and Langfuse Cloud. OpenAI is optional.
+- Accounts, listed in the M0 checklist: GitHub, the Claude Console linked to your Max plan for API credits, and Langfuse Cloud. Tailscale is optional. No OpenAI key is needed.
 
 ## Stack decisions
 
@@ -49,5 +49,4 @@ The agent does the work of an airline's customer-service desk. It looks up reser
 
 ## Open questions
 
-- τ-bench grades some tasks with an LLM judge whose default model is an OpenAI model. M0 checks whether the judge runs on a Claude model through LiteLLM. If it does not, the OpenAI key becomes required.
 - M7 and M8 use Claude features that changed in 2026 (adaptive thinking, server-side compaction). Each module rechecks its features against the docs when its content gets written.

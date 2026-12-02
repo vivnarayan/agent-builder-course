@@ -21,7 +21,7 @@ flowchart LR
 
 | Week | Module | What changes in the agent | Done when |
 |---|---|---|---|
-| 1 | [M0 Setup and a live skeleton](modules/m00-setup.md) | One model call with the policy as the system prompt, live on Fly.io, every call traced | The live URL answers and its trace shows in Langfuse |
+| 1 | [M0 Setup and a live skeleton](modules/m00-setup.md) | One model call with the policy as the system prompt, served locally behind a password, every call traced | The service answers and its trace shows in Langfuse |
 | 2 | [M1 How LLMs work](modules/m01-llms.md) | Default and local models picked from a model card | The live agent runs the model the card picked |
 | 3 | [M2 Prompting and tool calling](modules/m02-prompting-tools.md) | Typed triage of every request, four read-only tools | Reservation lookups match the database |
 | 4 | [M3 Evals](modules/m03-evals.md) | Eval harness, baseline, CI gate, exit-bar targets | A planted regression fails CI |
