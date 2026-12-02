@@ -1,0 +1,67 @@
+site_name: Agent builder course
+site_description: Build, evaluate, and operate an airline customer-service agent in 18 weeks.
+use_directory_urls: false
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Course map: course-map.md
+  - "Part 1: Foundations":
+      - M0 Setup and a live skeleton: modules/m00-setup.md
+      - M1 How LLMs work at builder depth: modules/m01-llms.md
+      - M2 Prompting, structured outputs, and tool calling: modules/m02-prompting-tools.md
+      - M3 Evals as an engineering discipline: modules/m03-evals.md
+  - "Part 2: The agent core":
+      - M4 Agent fundamentals: modules/m04-agent-loop.md
+      - M5 MCP and interoperability: modules/m05-mcp.md
+      - M6 Retrieval and agentic RAG: modules/m06-retrieval.md
+      - M7 Context engineering and memory: modules/m07-context-memory.md
+      - M8 Reasoning and test-time compute: modules/m08-reasoning.md
+      - M9 Multi-agent systems: modules/m09-multi-agent.md
+  - "Part 3: Production":
+      - M10 Security and red teaming: modules/m10-security.md
+      - M11 Cost and performance: modules/m11-cost.md
+      - M12 Shipping and operating: modules/m12-operations.md
+      - M13 Responsible AI and governance: modules/m13-governance.md
+      - M14 Post-training and distillation: modules/m14-post-training.md
+      - M15 Capstone review and portfolio: modules/m15-portfolio.md
+  - Electives: electives.md

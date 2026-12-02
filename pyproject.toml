@@ -1,0 +1,9 @@
+[project]
+name = "agent-builder-course"
+version = "0.1.0"
+description = "Build, evaluate, and operate an airline customer-service agent on the tau-bench airline domain."
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[dependency-groups]
+docs = ["mkdocs-material==9.8.2"]

@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+secrets.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Docs build output
+site/
+
+# Logs
+*.log
+
+# Claude Code local settings
+.claude/settings.local.json
