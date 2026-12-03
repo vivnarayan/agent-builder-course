@@ -89,7 +89,7 @@ make bench name=m00-task-11 ids=11
 uv run tau2 view --file vendor/tau2-bench/data/simulations/m00-task-11
 ```
 
-This runs τ-bench's stock agent on Claude Sonnet 5.5 through LiteLLM, with Claude Haiku 5.5 playing the customer and judging what the agent said. Read the trajectory: every customer turn, tool call, and agent reply, then the reward and which check passed or failed. With no OpenAI key in `.env`, a finished run with a reward also confirms that nothing in the airline scoring calls an OpenAI model. All 50 airline tasks are scored on the database state and on the facts communicated, and the natural-language assertion judge, the one that defaults to an OpenAI model, never runs on them.
+This runs τ-bench's stock agent on Claude Sonnet 5.5 through LiteLLM, with Claude Haiku 5.5 playing the customer and judging what the agent said. `make bench` passes empty model arguments to all three, since τ-bench sends `temperature: 0` by default and Claude Sonnet 5.5 rejects any temperature setting with a 400 error. Read the trajectory: every customer turn, tool call, and agent reply, then the reward and which check passed or failed. With no OpenAI key in `.env`, a finished run with a reward also confirms that nothing in the airline scoring calls an OpenAI model. All 50 airline tasks are scored on the database state and on the facts communicated, and the natural-language assertion judge, the one that defaults to an OpenAI model, never runs on them.
 
 The result file records `agent_cost` and `user_cost` for the run, from LiteLLM's price table. Add them for the cost of one task. Write the numbers into `notes/costs.md` with these two lines, which the check reads:
 

@@ -23,9 +23,11 @@ serve:
 
 # Run airline train tasks: `make bench name=m00-task-11 ids=11`, or `make bench name=train-1 n=30`.
 # Results land in vendor/tau2-bench/data/simulations/<name>.
+# The empty args matter: τ-bench sends temperature 0 by default, and Claude 5.x models reject temperature.
 TASKS = $(if $(ids),--task-ids $(ids),--num-tasks $(n))
 bench:
 	uv run tau2 run --domain airline --task-split-name train $(TASKS) \
-		--agent llm_agent --agent-llm $(AGENT_LLM) \
-		--user-llm $(SIM_LLM) --communicate-judge '{"model": "$(SIM_LLM)"}' \
+		--agent llm_agent --agent-llm $(AGENT_LLM) --agent-llm-args '{}' \
+		--user-llm $(SIM_LLM) --user-llm-args '{}' \
+		--communicate-judge '{"model": "$(SIM_LLM)", "model_args": {}}' \
 		--save-to $(name)
